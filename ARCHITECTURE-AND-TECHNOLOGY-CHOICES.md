@@ -240,36 +240,36 @@ services:
 Alpine - Secure & minimal
 
 ### Why FastAPI?
-✅ **Fast** - One of the fastest Python frameworks 
-✅ **Modern** - Async/await support natively 
-✅ **Automatic documentation** - OpenAPI/Swagger built-in 
-✅ **Type hints** - Pydantic for validation 
-✅ **Developer Experience** - Good error messages and autocomplete
+✅ **Fast** - One of the fastest Python frameworks  
+✅ **Modern** - Async/await support natively  
+✅ **Automatic documentation** - OpenAPI/Swagger built-in  
+✅ **Type hints** - Pydantic for validation  
+✅ **Developer Experience** - Good error messages and autocomplete  
 
 ### Why React?
-✅ **Popular** - Large community and ecosystem 
-✅ **Component-based** - Reusable code 
-✅ **Virtual DOM** - Fast rendering 
-✅ **Flexible** - Can be combined with other libraries
+✅ **Popular** - Large community and ecosystem  
+✅ **Component-based** - Reusable code  
+✅ **Virtual DOM** - Fast rendering  
+✅ **Flexible** - Can be combined with other libraries 
 
 ### Why PostgreSQL?
-✅ **ACID-compliant** - Data integrity 
-✅ **Relational database** - Perfect for social network data 
-✅ **JSON support** - Flexibility when needed 
-✅ **Robust** - Proven in production 
-✅ **Open source** - Free and actively maintained 
+✅ **ACID-compliant** - Data integrity  
+✅ **Relational database** - Perfect for social network data  
+✅ **JSON support** - Flexibility when needed  
+✅ **Robust** - Proven in production  
+✅ **Open source** - Free and actively maintained  
 
 ### Why Vite (instead of Webpack)?
-✅ **Faster** - Hot Module Replacement (HMR) in milliseconds 
-✅ **Easier configuration** - Less boilerplate 
-✅ **Modern** - Uses native ES modules 
-✅ **Better DX** - Instant server start
+✅ **Faster** - Hot Module Replacement (HMR) in milliseconds  
+✅ **Easier configuration** - Less boilerplate  
+✅ **Modern** - Uses native ES modules  
+✅ **Better DX** - Instant server start 
 
 ### Why Docker?
-✅ **Consistency** - Same environment everywhere (dev, test, prod) 
-✅ **Isolation** - No conflicts with host systems 
-✅ **Reproducible** - Exactly the same setup for everyone in the team 
-✅ **DevContainer** - Perfect integration with VS Code
+✅ **Consistency** - Same environment everywhere (dev, test, prod)  
+✅ **Isolation** - No conflicts with host systems  
+✅ **Reproducible** - Exactly the same setup for everyone in the team  
+✅ **DevContainer** - Perfect integration with VS Code  
 
 ---
 
@@ -389,24 +389,24 @@ Alpine - Secure & minimal
 ## 🎯 Key Architecture Decisions
 
 ### 1. Async vs Sync
-**Decision:** Async (SQLAlchemy + FastAPI) 
-**Reason:** Better performance for I/O-heavy operations (database, API calls)
+**Decision:** Async (SQLAlchemy + FastAPI)  
+**Reason:** Better performance for I/O-heavy operations (database, API calls)  
 
 ### 2. Monolith vs Microservices
-**Decision:** Monolith 
-**Reason:** Easier for smaller teams, faster development, fewer deployment issues
+**Decision:** Monolith  
+**Reason:** Easier for smaller teams, faster development, fewer deployment issues  
 
 ### 3. JWT vs Session
-**Decision:** JWT (with session option) 
-**Reason:** Stateless, scalable, works well with SPA
+**Decision:** JWT (with session option)  
+**Reason:** Stateless, scalable, works well with SPA  
 
 ### 4. ORM vs Raw SQL
-**Decision:** SQLAlchemy ORM 
-**Motivation:** Type safety, migrations, less SQL injection risk
+**Decision:** SQLAlchemy ORM  
+**Motivation:** Type safety, migrations, less SQL injection risk  
 
 ### 5. REST vs GraphQL
-**Decision:** REST 
-**Motivation:** Easier to implement, less learning curve, sufficient for our needs
+**Decision:** REST  
+**Motivation:** Easier to implement, less learning curve, sufficient for our needs  
 
 ---
 
@@ -425,6 +425,7 @@ Alpine - Secure & minimal
 | Container | Docker | Latest | Containerization |
 | | Docker Compose | Latest | Orchestration |
 | Testing | Pytest | 9.x | Test framework |
+| | Pytest-BDD | 8.1 | BDD plugin
 | | Playwright | 1.58 | E2E testing |
 | Security | Argon2 | Latest | Password hashing |
 | | PyJWT | Latest | JWT tokens |
