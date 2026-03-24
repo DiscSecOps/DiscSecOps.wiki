@@ -1,9 +1,7 @@
-![alt](url)Welcome to the DiscSecOps wiki!
-
-[2_ARCHIITECTURE_AND_TECHNOLOGY_CHOICES.md]
+[2_ARCHITECTURE_AND_TECHNOLOGY_CHOICES.md](https://github.com/user-attachments/files/26219850/2_ARCHIITECTURE_AND_TECHNOLOGY_CHOICES.md)
 ---------------------
 # Presentation: Architecture and Technology choices
-**Date:** 3 March 2026
+**Date:** 3 March 2026  
 **Last Edited:** 24 March 2026  
 **Project:** DiscSecOps Social Application
 
@@ -52,10 +50,10 @@ frontend/
 ├── src/
 │   ├── components/       # Re-usable components
 │   ├── config/           # Environment variable configuration
-│   ├── contexts/          # React Context for state
+│   ├── contexts/         # React Context for state
 │   ├── hooks/            # Custom React hooks
 │   ├── pages/            # Pages (LoginPage, RegisterPage, etc.)
-│   ├── routes/           # Custom React hooks
+│   ├── routes/           # Route protection
 │   ├── services/         # API communication
 │   │   └── auth.service.js
 │   ├── utils/            # Help functions
