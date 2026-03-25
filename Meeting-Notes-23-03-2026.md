@@ -1,4 +1,4 @@
-# ☕ Meeting notes 2026-03-23 10:00 - 13:00 AM:
+# ☕ Meeting notes 23/03/2026 10:00 - 13:00 AM:
 Main focus before we further secure.
  
 ## 🧪 Test configuration
