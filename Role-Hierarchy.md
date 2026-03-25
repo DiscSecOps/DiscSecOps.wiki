@@ -34,43 +34,41 @@ graph TD
         Mem -->|Can| Me2[Create posts]
         Mem -->|Can| Me3[Comment & Like]
     end
+```
+##    Permission Matrix
+| Action | 👑 Owner | 🛡️ Moderator | 👤 Member |
+| :---: | :---: | :---: | :--- |
+| View circle posts | ✅ | ✅ | ✅ |
+| Create post in circle | ✅ | ✅ | ✅ |
+| Comment on posts | ✅ | ✅ | ✅ |
+| Like posts | ✅ | ✅ | ✅ |
+| Delete own post | ✅ | ✅ | ✅ |
+| Delete any post | ✅ | ✅ | ❌ |
+| Remove members | ✅ | ✅ | ❌ |
+| Approve join requests | ✅ | ✅ | ❌ |
+| Assign moderators | ✅ | ❌ | ❌ |
+| Change circle settings | ✅ | ❌ | ❌ |
+| Delete circle | ✅ | ❌ | ❌ |
 
-    Permission Matrix
-Action	👑 Owner	🛡️ Moderator	👤 Member
-View circle posts	✅	✅	✅
-Create post in circle	✅	✅	✅
-Comment on posts	✅	✅	✅
-Like posts	✅	✅	✅
-Delete own post	✅	✅	✅
-Delete any post	✅	✅	❌
-Remove members	✅	✅	❌
-Approve join requests	✅	✅	❌
-Assign moderators	✅	❌	❌
-Change circle settings	✅	❌	❌
-Delete circle	✅	❌	❌
-User Role Examples
+## User Role Examples
 A user can have different roles in different circles:
 
-User	Circle	Role	Badge
-alice	Book Club	Owner	👑
-alice	Gaming	Member	👤
-bob	Book Club	Moderator	🛡️
-bob	Gaming	Owner	👑
-charlie	Book Club	Member	👤
-Key Points
-No global roles - All users are equal at the system level
+| User | Circle | Role | Badge |
+| :---: | :---: | :---: | :--- |
+alice | Book Club | Owner | 👑 |
+alice | Gaming | Member | 👤 |
+bob | Book Club | Moderator | 🛡️ |
+bob | Gaming | Owner | 👑 |
+charlie | Book Club | Member | 👤 |
 
-Roles are circle-specific - A user's permissions depend on which circle they're in
+## Key Points
+* No global roles - All users are equal at the system level
+* Roles are circle-specific - A user's permissions depend on which circle they're in
+* One user, multiple roles - A user can be Owner in one circle and Member in another
+* Badges indicate role - 👑 Owner, 🛡️ Moderator, 👤 Member (as requested by frontend)
 
-One user, multiple roles - A user can be Owner in one circle and Member in another
-
-Badges indicate role - 👑 Owner, 🛡️ Moderator, 👤 Member (as requested by frontend)
-
-Implementation
+## Implementation
 The roles are implemented in the database:
-
-circle_members table has a role column with values: owner, moderator, member
-
-No roles table - roles are defined in code as an Enum
-
-Permissions are enforced at the API level based on the user's role in each circle
+* circle_members table has a role column with values: owner, moderator, member
+* No roles table - roles are defined in code as an Enum
+* Permissions are enforced at the API level based on the user's role in each circle
