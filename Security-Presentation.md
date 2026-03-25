@@ -38,7 +38,32 @@ It is the modern standard for password hashing, offering high resistance to GPU 
 
 ## Authentication & Session Management
 
-The system employs a stateless and secure user verification method using **JSON Web Tokens (JWT)**.
+The system employs a **stateful session-based authentication mechanism** using secure, server-managed session tokens.
+
+### Session-based Authentication Mechanism & Benefits
+
+*   **Process:** Upon successful login, the server generates a secure random session token and stores it in the database.
+*   **Integrity**: The session token is sent to the client as an HTTP-only cookie, preventing access from JavaScript.
+*   **Security**: Sessions can be revoked from the database manually, via logout or by expiry.
+    
+
+### Authentication Workflow
+
+
+1.  **Submit:** User submits credentials to the backend.
+    
+2.  **Verify:** Backend verifies credentials using Argon2.
+    
+3.  **Generate:** An encoded random session token is created
+
+4.  **Store:** The session token is stored in the database.
+    
+5.  **Return:** The session token is sent to the client as an HTTP-only cookie.
+    
+6.  **Authorize:** Client includes the cookie in all requests and validates it against database.
+
+
+(Optional) The system also provides endpoints for stateless and secure user verification method using **JSON Web Tokens (JWT)** which is currently not implemented.
 
 ### JWT Mechanism & Benefits
 
@@ -114,9 +139,9 @@ Security is embedded directly into the GitHub Actions CI/CD pipeline.
 
 ## Summary: Security by Design
 
-*   **Modern Stack:** Utilizes Argon2, JWT, Pydantic, and SQLAlchemy.
+*   **Modern Stack:** Utilizes Argon2, Session-based Auth, Pydantic, and SQLAlchemy.
     
-*   **Proactive Enforcment:** Security is actively enforced in CI/CD, not treated as an afterthought.
+*   **Proactive Enforcement:** Security is actively enforced in CI/CD, not treated as an afterthought.
     
 *   **Zero Trust:** All code changes are treated as potentially risky and must pass automated gates.
     
