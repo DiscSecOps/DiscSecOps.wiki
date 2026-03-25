@@ -43,7 +43,9 @@ The system employs a **stateful session-based authentication mechanism** using s
 ### Session-based Authentication Mechanism & Benefits
 
 *   **Process:** Upon successful login, the server generates a secure random session token and stores it in the database.
+    
 *   **Integrity**: The session token is sent to the client as an HTTP-only cookie, preventing access from JavaScript.
+    
 *   **Security**: Sessions can be revoked from the database manually, via logout or by expiry.
     
 
@@ -62,6 +64,7 @@ The system employs a **stateful session-based authentication mechanism** using s
     
 6.  **Authorize:** Client includes the cookie in all requests and validates it against database.
 
+- - -
 
 (Optional) The system also provides endpoints for stateless and secure user verification method using **JSON Web Tokens (JWT)** which is currently not implemented.
 
