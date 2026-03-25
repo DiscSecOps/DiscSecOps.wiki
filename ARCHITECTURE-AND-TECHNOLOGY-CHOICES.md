@@ -273,7 +273,29 @@ Alpine - Secure & minimal
 
 ## 🔄 Communication Flow
 
-### Authentication Flow
+### Session-based Authentication Flow
+```
+1. User → Frontend: Fills in login form
+2. Frontend → Backend: POST /api/v1/auth/login
+   {
+     "username": "johndoe",
+     "password": "SecurePass123!"
+   }
+3. Backend: Verifies password (Argon2)
+4. Backend: Generates session token
+5. Backend: Stores session in database
+5. Backend → Frontend: 200 OK
+   {
+     "success": "true",
+     "username": "johndoe",
+     "session_token": "ZJSr..."
+   }
+6. Frontend: Saves token in cookie on browser
+7. Frontend: All subsequent requests include:
+   session_token: ZJSr...
+```
+
+### JWT Authentication Flow
 ```
 1. User → Frontend: Fills in login form
 2. Frontend → Backend: POST /api/v1/auth/login
@@ -395,8 +417,8 @@ Alpine - Secure & minimal
 **Reason:** Easier for smaller teams, faster development, fewer deployment issues  
 
 ### 3. JWT vs Session
-**Decision:** JWT (with session option)  
-**Reason:** Stateless, scalable, works well with SPA  
+**Decision:** Session (with JWT option)  
+**Reason:** Stateful, easier for smaller teams, works well with full-stack applications  
 
 ### 4. ORM vs Raw SQL
 **Decision:** SQLAlchemy ORM  
