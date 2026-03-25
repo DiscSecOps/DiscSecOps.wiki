@@ -1,4 +1,4 @@
-# ☕ Meeting notes 2026-03-24 10:00 - 10:45 AM
+# ☕ Meeting notes 24/03/2026 10:00 - 10:45 AM
  
 ## Camelia
 Working with security in frontend (writing tests), ran into problem with E2E tests - had to change feature-files and create separate `conftest.py`-files for each test type. Will Try to fix E2E tests and continue work with integration tests. Wants to remove the markdown files in the projects in order to reduce the spread of information storaging.
