@@ -1,4 +1,4 @@
-# DevSecOps & Virtualiserad infrastruktur
+# DevSecOps & Virtualized infrastructure
 
 ## Preface
 
@@ -10,19 +10,38 @@ DiscSecOps is a social networking service that allows people interested in DevSe
 
 ## Potential Vulnerabilities
 
-**A5:2025 Cross-Site Scripting (XSS)**, a vulnerability that allows hackers to inject scripts (usually JavaScript) into data that is saved to a database (such as a username) and then executed when a user opens the application in their browser.
+### A01:2025 Broken Access Control
+Relates to unauthorized users gaining access to sensitive information or heightened privileges to perform business functions that should be outside of their intended permissions. There are many examples where poorly secured applications can lead to broken access controls:
+-	An application which only checks access controls at frontend-level can be bypassed by hostile actors manipulating API payloads via tools like Postman.
+-	A hostile actor brute-guessing their way via testing different URLs in order to gain access to unsecured authenticated pages.
+-	A hostile actor tampering with metadata inside JWT Web Tokens, cookies or changing a hidden data field to elevate privileges [2].
+Potential Solutions
+OWASP 10 recommends among other things to validate access controls on both client and server-side. It is also recommended to impose rate limits on the API to prevent mass-automated attacks.
+Current status
+We currently enforce session-based authentication and role-based access controls on various endpoints, making sure that any user making requests towards authenticated endpoints actually exist and have the appropriate privileges.
 
-**Potential Solutions:** React has built-in protection against XSS in the form of sanitization that “removes HTML characters from data before it is rendered… [and] displays it as text only” [1]. It is also important to never use JavaScript commands that manipulate the DOM directly in the browser, such as `setInnerHTML` and `dangerouslySetInnerHTML`.
 
-**Potential improvements:** OWASP 10 recommends using “Content Security Policies”, instructions that instruct the browser how to handle certain vulnerabilities, for example, to restrict how and where scripts can be executed. By setting a CSP to only allow scripts that come from the application itself, we can add a layer of security.
+### A05:2025 Cross-Site Scripting (XSS)
+A vulnerability that allows hackers to inject scripts (usually JavaScript) into data that is saved to a database (such as a username) and then executed when a user opens the application in their browser.  
 
+**Potential Solutions**  
+React has built-in protection against XSS in the form of sanitization that “removes HTML characters from data before it is rendered… [and] displays it as text only” [1]. It is also important to never use JavaScript commands that manipulate the DOM directly in the browser, such as `setInnerHTML` and `dangerouslySetInnerHTML`.
 
+**Current status**  
+We currently do not use any additional security in form of sanitation or CSP headers, instead relying on React’s built-in protection.
+Potential improvements
+-	OWASP 10 recommends using “Content Security Policies”, instructions that instruct the browser how to handle certain vulnerabilities, for example, to restrict how and where scripts can be executed. By setting a CSP to only allow scripts that come from the application itself, we add an additional layer of security against XSS attacks.
+-	Although React comes with built-in HTML sanitation, there are still possible vectors for script injection, such as when using the aforementioned `setInnerHTML` and `dangerouslySetInnerHTML` attributes, or when using the `eval()`command with user-fed input 
+(Camelia is currently implementing this)
 
-**A4:2025 Environment secrets**: Includes variables that point to values ​​we use in development environments and would like to keep hidden from users. This could be usernames and passwords for databases or security tokens in production and development environments.
+### A04:2025 Environment secrets
+Environment secrets are variables that point to sensitive information we use in development environments and would like to keep hidden from users. This could be usernames and passwords for databases or security tokens in production and development environments.  
 
-**Potential solutions:** By defining secrets in GitHub.
+**Potential Solutions**  
+By defining environment variables in local .env--files that aren’t sent to our code repository, we can assure on a level local that sensitive information doesn’t get leaked during any of the stages.
 
 ***
 
 ## Source reference:
-1.	 https://www.invicti.com/blog/web-security/is-react-vulnerable-to-xss
+1.	https://www.invicti.com/blog/web-security/is-react-vulnerable-to-xss
+2.	https://owasp.org/Top10/2025/A01_2025-Broken_Access_Control
