@@ -1,27 +1,28 @@
 # DevSecOps & Virtualiserad infrastruktur
 
-### Förord
+## Preface
 
-DiscSecOps är en social nätverkstjänst tillåter folk med intresse för DevSecOps att registrera sig och skapa grupper där de kan dela meddelanden mellan varandra. Tech-stacken består av en multi-containeriserad Docker-miljö med tre containrar: `app-1` som innehåller ett Python-baserat backend-API och ett React-baserat användargränssnitt, `db-1` som innehåller en Postgres-databas, samt `test_db-1` som innehåller en efemär testdatabas. Syftet med detta dokument är att utforska existerande och möjliga säkerhetsluckor som kan uppstå under en tid då applikationen gör sin flytt till molnet.
-- Molnleverantör har ej bestämts än.
-- Övriga medlemmar känn er fria att lägga till/ta bort punkter från dokumentet
-
-***
-
-### Tänkbara sårbarhetsytor
-
-**A5:2025 Cross-Site Scripting (XSS)**, en sårbarhet som tillåter hackare att injicera skript (oftast JavaScript) i data som sparas till en databas (t.ex. ett användarnamn) och sedan exekveras när en användare öppnar programmet i sin webbläsare.
-
-**Potentiella lösningar:** React har inbyggt skydd mot XSS i form av sanering som ”tar bort HTML-karaktärer från data innan det renderas… [och] visar endast upp det som text” [1]. Det är även viktigt att aldrig använda JavaScript-kommandon som manipulerar DOM:en direkt i webbläsaren som `setInnerHTML` och `dangerouslySetInnerHTML`.
-
-**Potentiella förbättringar:** OWASP 10 rekommenderar att använda ”Content Security Policies”, instruktioner som instruerar webbläsaren hur vissa sårbarheter ska hanteras, för att t.ex. begränsa hur och var ifrån skript får exekveras. Genom att sätta en CSP till att bara tillåta skript som kommer från programmet själv kan vi lägga till ett säkerhetslager.
-
-
-**A4:2025 Environment secrets**: Omfattar variabler som pekar mot värden vi använder i utvecklingsmiljöer och gärna vill hålla gömda från användare. Detta kan handla om användarnamn och lösenord till databaser eller säkerhetstokens i produktions- och utvecklingsmiljöer.
-
-**Potentiella lösningar:** Genom att definiera hemligheter i som GitHub.
+DiscSecOps is a social networking service that allows people interested in DevSecOps to register and create groups where they can share messages with each other. The tech stack consists of a multi-containerized Docker environment with three containers: `app-1` which contains a Python-based backend API and a React-based user interface, `db-1` which contains a Postgres database, and `test_db-1` which contains an ephemeral test database. The purpose of this document is to explore existing and potential security vulnerabilities that may arise during a time when the application is migrating to the cloud.
+- Cloud provider has not been decided yet (though Neon, Vercel/Supabase have been suggested).
+- Other members feel free to add/remove points from the document
 
 ***
 
-### Källhänvisning:
+## Potential Vulnerabilities
+
+**A5:2025 Cross-Site Scripting (XSS)**, a vulnerability that allows hackers to inject scripts (usually JavaScript) into data that is saved to a database (such as a username) and then executed when a user opens the application in their browser.
+
+**Potential Solutions:** React has built-in protection against XSS in the form of sanitization that “removes HTML characters from data before it is rendered… [and] displays it as text only” [1]. It is also important to never use JavaScript commands that manipulate the DOM directly in the browser, such as `setInnerHTML` and `dangerouslySetInnerHTML`.
+
+**Potential improvements:** OWASP 10 recommends using “Content Security Policies”, instructions that instruct the browser how to handle certain vulnerabilities, for example, to restrict how and where scripts can be executed. By setting a CSP to only allow scripts that come from the application itself, we can add a layer of security.
+
+
+
+**A4:2025 Environment secrets**: Includes variables that point to values ​​we use in development environments and would like to keep hidden from users. This could be usernames and passwords for databases or security tokens in production and development environments.
+
+**Potential solutions:** By defining secrets in GitHub.
+
+***
+
+## Source reference:
 1.	 https://www.invicti.com/blog/web-security/is-react-vulnerable-to-xss
