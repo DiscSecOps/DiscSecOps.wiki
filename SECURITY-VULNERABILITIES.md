@@ -230,3 +230,26 @@ References
     [RFC 7515 §4.1.11](https://www.rfc-editor.org/rfc/rfc7515.html#section-4.1.11)
     [CVE-2025-59420 — Authlib crit bypass (CVSS 7.5)](https://osv.dev/vulnerability/GHSA-9ggr-2464-2j32)
     [RFC 7800 — Proof-of-Possession Key Semantics](https://www.rfc-editor.org/rfc/rfc7800)
+
+new issue:
+Summary
+
+TemplateLookup.get_template() is vulnerable to path traversal when a URI starts with // (e.g., //../../../secret.txt). The root cause is an inconsistency between two slash-stripping implementations:
+
+    Template.__init__ strips one leading / using if/slice
+    TemplateLookup.get_template() strips all leading / using re.sub(r"^\/+", "")
+
+When a URI like //../../../../etc/passwd is passed:
+
+    get_template() strips all / → ../../../../etc/passwd → file found via posixpath.join(dir_, u)
+    Template.__init__ strips one / → /../../../../etc/passwd → normpath → /etc/passwd
+    /etc/passwd.startswith(..) → False → check bypassed
+
+Impact
+
+Arbitrary file read: any file readable by the process can be returned as rendered template content when an application passes untrusted input directly to TemplateLookup.get_template().
+
+Note: this is exploitable at the library API level. HTTP-based exploitation is mitigated by Python's BaseHTTPRequestHandler which normalizes double-slash prefixes since CPython gh-87389. Applications using other HTTP servers that do not normalize paths may be affected.
+Fix
+
+Changed Template.__init__ to use lstrip("/") instead of stripping only a single leading slash, so both code paths handle leading slashes consistently.
