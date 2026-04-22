@@ -12,6 +12,7 @@ export default defineConfig({
     open: true,
   },
 });
+frontend/dist/404.html
 Build and deployment: Source: GitHub Actions
 .github/workflows/frontend-deploy.yml
 name: Deploy Frontend to GitHub Pages
