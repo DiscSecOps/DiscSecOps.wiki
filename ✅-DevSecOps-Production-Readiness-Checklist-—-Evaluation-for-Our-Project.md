@@ -99,7 +99,29 @@ Clear environments → Yes
 Understanding deploy process → Yes
 
 ➤ Missing / To fix:
-Add automatic deploy from GitHub Actions → Railway
+.github/workflows/backend-deploy.yml
+name: Deploy Backend to Railway
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Deploy to Railway
+        uses: railwayapp/railway-action@v2
+        with:
+          serviceId: ${{ secrets.RAILWAY_SERVICE_ID }}
+          apiToken: ${{ secrets.RAILWAY_API_TOKEN }}
+
+GitHub → Settings → Secrets → Actions 
+RAILWAY_API_TOKEN
+RAILWAY_SERVICE_ID
 
 Add staging environment (optional)
 
