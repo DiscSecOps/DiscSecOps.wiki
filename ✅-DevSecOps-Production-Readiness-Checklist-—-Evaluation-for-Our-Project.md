@@ -168,8 +168,8 @@ Sensitive data logging → No
 
 User information → Partial
 
-➤ Missing / To fix:
-Add Privacy Notice in frontend
+➤ Missing / **To fix**:
+Add Privacy Notice in frontend - These pages are planned and will be added
 
 Add Data Retention Policy
 
@@ -208,7 +208,7 @@ Can show deployment → Yes
 
 Can show security → Partial
 
-➤ Missing / To fix:
+➤ Missing / **To fix**:
 Automatic deploy
 
 Add rate limiting
