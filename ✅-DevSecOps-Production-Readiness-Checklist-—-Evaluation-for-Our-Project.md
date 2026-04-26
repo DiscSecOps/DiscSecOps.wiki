@@ -1,6 +1,5 @@
-
-1. App & Architecture
-✔ Status: PARTIALLY COMPLETE
+## 1. App & Architecture
+✔ Status: PARTIALLY COMPLETE  
 Architecture supports feature development → Yes, modular backend + React frontend
 
 Clear API endpoints → Yes
@@ -9,10 +8,10 @@ Input validation frontend + backend → Backend: yes (Pydantic). Frontend: parti
 
 DTOs / contracts → Yes (Pydantic models)
 
-➤ Missing / To fix:
+➤ Missing / To fix:  
 Add stricter frontend validation (forms, sanitization)
 
-2. Git & Workflow
+## 2. Git & Workflow
 ✔ Status: COMPLETE
 Git used consistently → Yes
 
@@ -24,7 +23,7 @@ Feature‑by‑feature development → Yes
 
 Git history shows evolution → Yes
 
-3. CI – Build & Test
+## 3. CI – Build & Test
 ✔ Status: PARTIALLY COMPLETE
 Pipeline runs on push/PR → Yes
 
@@ -34,10 +33,10 @@ Build fails on errors → Yes
 
 Dependency checks → Yes
 
-Missing / **To fix**
+➤ Missing / **To fix**:  
 Frontend tests (Playwright or Vitest)
 
-4. Configuration & Secrets
+## 4. Configuration & Secrets
 ✔ Status: PARTIALLY COMPLETE
 No secrets in repo → Yes
 
@@ -47,12 +46,12 @@ Dev vs Prod separation → Yes
 
 Pipeline works without hardcoding → Yes
 
-➤ Missing / To fix:
+➤ Missing / To fix:  
 Ensure DATABASE_URL, SECRET_KEY, SESSION_SECRET_KEY** exist in Railway
 
 Add .env.example for developers
 
-5. Auth & Authorization
+## 5. Auth & Authorization
 ✔ Status: PARTIALLY COMPLETE
 Authentication exists (session-based) → Yes
 
@@ -62,12 +61,12 @@ Claims/roles → Partial
 
 Protected endpoints → Yes
 
-➤ Missing / **To fix**:
+➤ Missing / **To fix**:  
 Add role-based authorization (admin/user)
 
 Add permission checks on sensitive endpoints
 
-6. API Security
+## 6. API Security
 ✔ Status: PARTIALLY COMPLETE
 Endpoints not overly open → Yes
 
@@ -81,14 +80,14 @@ Attack vectors reviewed → Partial
 
 Playbooks for attacks → No
 
-➤ Missing / To fix:
+➤ Missing / To fix:  
 Add rate limiting
 
 Add brute-force protection
 
 Add security playbook (SQLi, XSS, Flooding)
 
-7. Deployment & Cloud
+## 7. Deployment & Cloud
 ✔ Status: PARTIALLY COMPLETE
 App deployed → Yes (Railway)
 
@@ -98,8 +97,9 @@ Clear environments → Yes
 
 Understanding deploy process → Yes
 
-➤ Missing / To fix:
-.github/workflows/backend-deploy.yml
+➤ Missing / To fix:  
+`.github/workflows/backend-deploy.yml`
+``` yaml
 name: Deploy Backend to Railway
 
 on:
@@ -118,14 +118,14 @@ jobs:
         with:
           serviceId: ${{ secrets.RAILWAY_SERVICE_ID }}
           apiToken: ${{ secrets.RAILWAY_API_TOKEN }}
-
+```
 GitHub → Settings → Secrets → Actions 
-RAILWAY_API_TOKEN
-RAILWAY_SERVICE_ID
+  RAILWAY_API_TOKEN
+  RAILWAY_SERVICE_ID
 
 Add staging environment (optional)
 
-8. API Management
+## 8. API Management
 ✔ Status: NOT COMPLETE
 DDoS / Flood protection → No
 
@@ -135,14 +135,14 @@ Backend not fully shielded → Exposed directly
 
 Policies → No
 
-➤ Missing / To fix:
+➤ Missing / To fix:  
 Add rate limiting middleware
 
 Add reverse proxy (Cloudflare, APIM)
 
 Add basic WAF rules
 
-9. Logging & Monitoring
+## 9. Logging & Monitoring
 ✔ Status: PARTIALLY COMPLETE
 Logs exist → Yes (Uvicorn + FastAPI)
 
@@ -150,13 +150,13 @@ Basic health check → Partial
 
 Error detection → Partial
 
-➤ Missing / To fix:
+➤ Missing / To fix:  
 
 Add structured logging (JSON logs)
 
 Add Railway alerts (errors, restarts)
 
-10. Privacy & GDPR
+## 10. Privacy & GDPR
 ✔ Status: PARTIALLY COMPLETE
 Know what personal data is stored → Yes
 
@@ -168,14 +168,14 @@ Sensitive data logging → No
 
 User information → Partial
 
-➤ Missing / **To fix**:
+➤ Missing / **To fix**:  
 Add Privacy Notice in frontend - These pages are planned and will be added
 
 Add Data Retention Policy
 
 Add GDPR justification in documentation
 
-11. Hardening
+## 11. Hardening
 ✔ Status: PARTIALLY COMPLETE
 Dependencies updated → Yes (uv)
 
@@ -189,14 +189,14 @@ Authorization → Partial
 
 Remove unused endpoints → Partial
 
-➤ Missing / To fix:
+➤ Missing / To fix:  
 Add SecurityHeadersMiddleware (already started)
 
 Add Content-Security-Policy
 
 Remove unused endpoints (cleanup)
 
-12. Ready for Demo
+## 12. Ready for Demo
 ✔ Status: PARTIALLY COMPLETE
 Runs without manual steps → Almost
 
@@ -219,7 +219,7 @@ Add security headers
 
 Add privacy notice
 
-⭐ Summary: What’s left to reach full DevSecOps production level
+## ⭐ Summary: What’s left to reach full DevSecOps production level
 🔥 MUST FIX (before demo)
 Add DATABASE_URL, SECRET_KEY, SESSION_SECRET_KEY in Railway
 
@@ -235,7 +235,7 @@ Add privacy notice
 
 Add role-based authorization
 
-⚙️ NICE TO HAVE
+## ⚙️ NICE TO HAVE
 Automated tests in CI
 
 API gateway / Cloudflare proxy
