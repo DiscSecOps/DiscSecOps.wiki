@@ -220,7 +220,7 @@ Add security headers
 Add privacy notice
 
 ## ⭐ Summary: What’s left to reach full DevSecOps production level
-🔥 MUST FIX (before demo)
+🔥 MUST FIX (before demo)  
 Add DATABASE_URL, SECRET_KEY, SESSION_SECRET_KEY in Railway
 
 Add rate limiting
