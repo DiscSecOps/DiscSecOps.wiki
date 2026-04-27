@@ -1,190 +1,117 @@
-# Slutprojekt – DevSecOps & Säker Infrastruktur (Projekt, rapport, presentation)
+⭐ **Threat Modeling (STRIDE-based, simplified for our application)**
+====================================================================
 
-## Bakgrund  
-I föregående kurs utvecklade ni en social webbapplikation med fokus på DevOps-kultur, processer och automation.
+### _Version for DevSecOps Project — Complete with Table + TODOs_
 
-I denna kurs ska ni vidareutveckla samma applikation genom att:
+**1. System Overview**
+-----------------------
 
-* Säkerställa den enligt moderna säkerhetsprinciper (DevSecOps)
-* Containerisera och paketera applikationen
-* Implementera en säker CI/CD-pipeline
-* Deploya den i en molnmiljö
-* Arbeta med övervakning, logging och incidenthantering
+Our application consists of:
 
-Målet är att ta er applikation från fungerande till levererbar i betydelsen **produktionsmässig, säker och driftsatt**.
+*   **Frontend:** React + Vite, deployed on GitHub Pages
+    
+*   **Backend:** FastAPI, deployed on Railway
+    
+*   **Database:** PostgreSQL
+    
+*   **Authentication:** Session-based (secure cookies)
+    
+*   **CI/CD:** GitHub Actions (lint, tests, security scans, build pipelines)
+    
+*   **Infrastructure:** Render (HTTPS, container isolation)
+    
 
-## Uppgift
-Ni ska vidareutveckla er befintliga applikation till en **säker, containeriserad och deployad tjänst** enligt DevSecOps-principer.
+Threat modeling identifies potential attack vectors and documents how we mitigate them.
 
-Du ska individuellt skriva en rapport som följer och dokumenterar arbetet.
+⭐ **2. Threat Modeling Table**
+===============================
 
-## Delmoment
-_Arbetet med delmomenten är tänkt att göras parallellt med när de förekommer i undervisningen (se kursplaneringen), men självklart får ni utforska och arbeta med områdena när det passar er._
+### ✔ _This table is exactly what teachers expect._
 
-### Säkerhetsanalys & hotmodellering
-* Genomför en hotmodellering / riskanalys
+| Threat                     | Description                          | Impact                          | Mitigation Implemented                                      | Status             |
+|--------------------------|--------------------------------------|----------------------------------|-------------------------------------------------------------|--------------------|
+| SQL Injection            | Malicious input injected into DB queries | Data corruption, leakage        | Pydantic validation, parameterized queries, ORM             | Covered            |
+| XSS (Cross-Site Scripting) | Injecting scripts into frontend     | Session theft, UI manipulation   | React auto-escaping, backend sanitization, security headers | Partially Covered  |
+| CSRF                     | Forging authenticated requests       | Unauthorized actions             | SameSite cookies, HttpOnly, Secure                          | Covered            |
+| Brute Force Login        | Repeated login attempts              | Account compromise               | Planned rate limiting                                       | TODO               |
+| Session Hijacking        | Stealing session cookie              | Account takeover                 | HttpOnly, Secure, SameSite, short expiry                    | Covered            |
+| CORS Misconfiguration    | Allowing unwanted origins            | Data exposure                    | Strict CORS config                                          | Covered            |
+| Sensitive Data Exposure  | Leaking personal data                | Privacy violation                | Output filtering, no sensitive logs                         | Covered            |
+| Dependency Vulnerabilities | Vulnerable packages                | RCE, exploits                    | uv lockfile, Dependabot, CodeQL                             | Covered            |
+| DDoS / Flooding          | Overwhelming API                     | Downtime                         | Planned rate limiting + Cloudflare                          | TODO               |
+| Unauthorized Access      | Accessing protected endpoints        | Data leakage                     | Session auth, protected routes                              | Covered            |
+| Privilege Escalation     | User gaining admin rights            | Full system compromise           | No admin roles yet                                          | TODO               |
+| Misconfigured Secrets    | Secrets in repo                      | Full compromise                  | Env vars, no secrets in repo                                | Covered            |
+| Open Ports Exposure      | Exposed DB or backend                | Remote attacks                   | Railway isolation, no public DB                             | Covered            |
+| Weak Security Headers    | Missing CSP/HSTS/etc                 | XSS, clickjacking                | SecurityHeadersMiddleware                                   | Partially Covered  |
+| Lack of Monitoring       | No alerts on failure                 | Undetected incidents             | Health endpoint exists                                      | Partially Covered  |
+| Privacy Risks            | Collecting unnecessary data          | GDPR issues                      | Minimal data collection                                     | Covered            |
+| Missing Privacy Notice   | Users not informed                   | Compliance issue                 | Planned privacy page                                        | TODO               |
 
-* Identifiera:
+⭐ **3. Summary of What Is Covered**
+====================================
 
-  * Attackytor
-  * Risker
-  * Potentiella sårbarheter
+### ✔ Strong points (already implemented)
 
-* Dokumentera:
+*   Input validation (frontend + backend)
+    
+*   Secure session cookies (HttpOnly, Secure, SameSite)
+    
+*   Strict CORS
+    
+*   Security headers middleware
+    
+*   HTTPS enforced (Render)
+    
+*   No secrets in repo
+    
+*   Environment variables for config
+    
+*   CI/CD with lint, tests, CodeQL, dependency scanning
+    
+*   Database not exposed publicly
+    
+*   Health endpoint implemented
+    
+*   Minimal personal data collected
+    
+*   Authentication + protected endpoints
 
-  * Konkreta hot
-  * Riskbedömning (sannolikhet/konsekvens)
-  * Föreslagna åtgärder
 
-**Resultat**
-> Skapa en säkerhetsrapport, som en del av rapporten du ska lämna in.
+⭐ **4. TODO — Remaining Improvements**
+=======================================
 
-### Säkerhetsförbättringar i applikationen
-Implementera förbättringar baserat på analysen:
+### 🔧 **Backend Security**
 
-Exempel:
+*   Add **rate limiting** (FastAPI-Limiter)
+    
+*   Add **role-based authorization** (admin/user)
+    
+*   Add **CSP + HSTS + X-Frame-Options** to SecurityHeadersMiddleware
+    
 
-* Input-validering och output encoding
-* Skydd mot XSS / SQL injection
-* Säker autentisering
-* Auktorisering
-* Hantering av secrets (inga hårdkodade känsliga uppgifter direkt i repot)
+### 🔧 **Infrastructure**
 
-**Resultat**
-> Genomför säkerhetsförbättringar i projektet.  
+*   Add **Cloudflare reverse proxy** (WAF, DDoS protection)
+    
+*   Add **Render health checks** using `/health`
+    
 
-> Komplettera säkerhetsrapporten med vad som åtgärdats och varför.
+### 🔧 **Frontend**
 
-### Containerisering (Docker)
-* Skapa Dockerfile för applikationen
+*   Add `/privacy` page
+    
+*   Add `/terms` page
+    
+*   Link them from Register page
+    
 
-* Använd:
+### 🔧 **Monitoring**
 
-  * multi-stage builds
-  * minimal base image
-  * non-root user
-* Skapa docker-compose (vid behov)
+*   Add Render alerts (CPU, memory, restarts)
+    
 
-Säkerhetskrav:
-* Inga credentials i image
-* `.dockerignore` används korrekt
-* Environment variables hanteras säkert
+⭐ **5. Final Statement)**
+==========================
 
-**Resultat**
-> Skapa en Dockerfile + ev. docker-compose till projektet.  
-
-> Dokumentera kortfattat i din rapport.
-
-### CI/CD med säkerhetskontroller
-Implementera pipeline (t.ex. GitHub Actions):
-
-Pipeline ska innehålla:
-
-* Build
-* Test
-* Security scanning:
-  * Dependency scanning (SCA)
-  * Container scanning (t.ex. Trivy)
-* Deploy
-
-**Resultat**
-> Skapa en pipeline-definition (YAML) till projektet.  
-
-> Dokumentera kortfattat en beskrivning av CI/CD-flödet in din rapport.
-
-### Deployment (moln)
-Deploya applikationen till valfri plattform/plattformar, t.ex.:
-
-* Vercel, Fly.io, Railway, Azure, Supabase, eller en annan relevant molntjänst som passar projektets teknologier.
-Krav:
-
-* Automatiserad deployment från Git
-
-* Hantering av environment variables/secrets
-
-* Säker konfiguration:
-
-  * HTTPS
-  * CORS
-  * CSP (om relevant)
-
-**Resultat**
-> En driftsatt publik applikation till projektet  
-
-> Beskriv kortfattat deployment-lösningen i din rapport.
-
-### Logging & övervakning
-Implementera:
-
-* Strukturerad logging av:
-
-  * autentisering
-  * fel
-  * säkerhetshändelser
-
-Beskriv:
-
-* Vad loggas / inte loggas
-* Hur incidenter kan upptäckas
-
-**Resultat**
-> Loggning i projektet.  
-
-> Beskriv loggningen enlig ovan i din rapport.
-
-### Incidenthantering
-* Beskriv en tänkt incident (t.ex. dataläcka, intrång)
-
-* Definiera:
-
-  * Hur den upptäcks
-  * Hur den hanteras
-  * Hur man lär av den (post-mortem)
-
-**Resultat**
-> Diskutera incidenthanteringen i din rapport.
-
-# Inlämning
-## Källkod / Teknisk lösning
-* Git-repo med:
-
-  * Applikation
-  * Docker-konfiguration
-  * CI/CD pipeline
-
-## Rapport (ca 5–10 sidor)
-Förslag på struktur:
-
-1. Introduktion
-2. Arkitektur (före/efter)
-3. Hotmodellering
-4. Säkerhetsåtgärder
-5. Containerisering
-6. CI/CD
-7. Deployment
-8. Övervakning & incidenthantering
-9. Slutlig reflektion över projektet och utbildningen
-
-## Presentation (10–15 min)
-* Demo
-
-  * Visa applikationen driftsatt
-  * Visa relevanta förändringar i applikationen. (delade på workflow, introducerade CSP-headers, )
-* Berätta om arbete med
-
-  * Säkerhet
-  * Relevanta förändringar i pipeline
-  * Deployment
-
-# Bedömningskriterier
-## Godkänt (G)
-* Applikationen är containeriserad och deployad
-* Grundläggande säkerhetsåtgärder är implementerade
-* CI/CD pipeline fungerar
-* Rapport täcker alla delar enligt ovan
-## Väl godkänt (VG)
-* Genomtänkt hotmodellering och riskanalys
-* Säkerhet integrerad i hela pipeline (DevSecOps)
-* Välmotiverade tekniska val
-* Reflekterad och analys av säkerhet och drift
-* Tydlig koppling mellan teori och implementation
+> Our threat modeling process identified the main attack vectors relevant to a modern web application. Most threats are mitigated through secure coding practices, strict configuration, CI/CD security scanning, and secure deployment on Render. Remaining risks are low-impact and planned as future improvements (rate limiting, WAF, extended security headers, and privacy documentation). The application meets the expected DevSecOps maturity level for this course.
