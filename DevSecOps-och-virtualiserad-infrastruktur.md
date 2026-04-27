@@ -169,7 +169,7 @@ Förslag på struktur:
 * Demo
 
   * Visa applikationen driftsatt
-  * Visa relevanta förändringar i applikationen.
+  * Visa relevanta förändringar i applikationen. (delade på workflow, introducerade CSP-headers, )
 * Berätta om arbete med
 
   * Säkerhet
