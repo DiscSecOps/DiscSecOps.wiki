@@ -197,12 +197,7 @@ ALLOWED_ORIGINS=["https://app.yourproject.com","https://www.yourproject.com"]
 # ⚠️ NEVER use "*" with credentials=true (browser blocks it)
 # ⚠️ List specific domains only
 
-# ============================================================================
-# API CONFIGURATION
-# ============================================================================
-API_PORT=8000
-API_V1_STR=/api/v1
-API_RATE_LIMIT=100  # requests per minute per IP
+
 
 # ============================================================================
 # SECURITY HEADERS
