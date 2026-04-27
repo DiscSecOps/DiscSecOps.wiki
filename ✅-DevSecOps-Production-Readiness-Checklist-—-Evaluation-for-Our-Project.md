@@ -24,7 +24,7 @@ Feature‑by‑feature development → Yes
 Git history shows evolution → Yes
 
 ## 3. CI – Build & Test
-✔ Status: PARTIALLY COMPLETE
+✔ Status: COMPLETE
 Pipeline runs on push/PR → Yes
 
 Build + security scans → Yes
@@ -44,7 +44,7 @@ Dev vs Prod separation → Yes
 Pipeline works without hardcoding → Yes
 
 ➤ Missing / To fix:  
-Ensure DATABASE_URL, SECRET_KEY, SESSION_SECRET_KEY** exist in Railway
+Ensure DATABASE_URL, SECRET_KEY, SESSION_SECRET_KEY** exist in Render
 
 Add .env.example for developers
 
@@ -86,7 +86,7 @@ Add security playbook (SQLi, XSS, Flooding)
 
 ## 7. Deployment & Cloud
 ✔ Status: PARTIALLY COMPLETE
-App deployed → Yes (Railway)
+App deployed → Yes (Render)
 
 Deployment via pipeline → Not yet (manual deploy)
 
@@ -95,30 +95,6 @@ Clear environments → Yes
 Understanding deploy process → Yes
 
 ➤ Missing / To fix:  
-`.github/workflows/backend-deploy.yml`
-``` yaml
-name: Deploy Backend to Railway
-
-on:
-  push:
-    branches:
-      - main
-
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-
-      - name: Deploy to Railway
-        uses: railwayapp/railway-action@v2
-        with:
-          serviceId: ${{ secrets.RAILWAY_SERVICE_ID }}
-          apiToken: ${{ secrets.RAILWAY_API_TOKEN }}
-```
-GitHub → Settings → Secrets → Actions 
-  RAILWAY_API_TOKEN
-  RAILWAY_SERVICE_ID
 
 Add staging environment (optional)
 
@@ -143,7 +119,7 @@ Add basic WAF rules
 ✔ Status: PARTIALLY COMPLETE
 Logs exist → Yes (Uvicorn + FastAPI)
 
-Basic health check → Partial
+Basic health check
 
 Error detection → Partial
 
@@ -151,7 +127,7 @@ Error detection → Partial
 
 Add structured logging (JSON logs)
 
-Add Railway alerts (errors, restarts)
+Add Render alerts (errors, restarts)
 
 ## 10. Privacy & GDPR
 ✔ Status: PARTIALLY COMPLETE
@@ -178,7 +154,7 @@ Dependencies updated → Yes (uv)
 
 Explicit dependency updates → Yes
 
-HTTPS → Yes (Railway)
+HTTPS → Yes (Render)
 
 Security headers → Partial
 
@@ -194,7 +170,7 @@ Add Content-Security-Policy
 Remove unused endpoints (cleanup)
 
 ## 12. Ready for Demo
-✔ Status: PARTIALLY COMPLETE
+✔ Status: PARTIALLY COMPLETE  
 Runs without manual steps → Almost
 
 Can show architecture → Yes
@@ -206,7 +182,6 @@ Can show deployment → Yes
 Can show security → Partial
 
 ➤ Missing / **To fix**:
-Automatic deploy
 
 Add rate limiting
 
@@ -217,28 +192,22 @@ Add security headers
 Add privacy notice
 
 ## ⭐ Summary: What’s left to reach full DevSecOps production level
-🔥 MUST FIX (before demo)  
-Add DATABASE_URL, SECRET_KEY, SESSION_SECRET_KEY in Railway
 
 Add rate limiting
 
 Add security headers (CSP, HSTS, X-Frame-Options)
 
-Add health check endpoint
-
-Add basic monitoring
+Add basic monitoring (Render has basic monitoring)
 
 Add privacy notice
 
-Add role-based authorization
+Add role-based authorization in the future
 
 ## ⚙️ NICE TO HAVE
-Automated tests in CI
+Automated E2E testing in CI
 
 API gateway / Cloudflare proxy
 
 Staging environment
 
 Security playbook
-
-🔥 If you want, I
