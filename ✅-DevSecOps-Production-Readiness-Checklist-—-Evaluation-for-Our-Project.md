@@ -33,9 +33,6 @@ Build fails on errors → Yes
 
 Dependency checks → Yes
 
-➤ Missing / **To fix**:  
-Frontend tests (Playwright or Vitest)
-
 ## 4. Configuration & Secrets
 ✔ Status: PARTIALLY COMPLETE
 No secrets in repo → Yes
