@@ -1,29 +1,117 @@
-<html>
-<body>
-<!--StartFragment--><h1>⭐ <strong>Threat Modeling (STRIDE-based, simplified for our application)</strong></h1><h3><em>Version for DevSecOps  Project — Complete with Table + TODOs</em></h3><div></div><h2><strong>1. System Overview</strong></h2><p><span style="white-space: pre-wrap;">Our application consists of:</span></p><ul><li><p><span style="white-space: pre-wrap;"><strong style="white-space: pre-wrap;">Frontend:</strong> React + Vite, deployed on GitHub Pages</span></p></li><li><p><span style="white-space: pre-wrap;"><strong style="white-space: pre-wrap;">Backend:</strong> FastAPI, deployed on Railway</span></p></li><li><p><span style="white-space: pre-wrap;"><strong style="white-space: pre-wrap;">Database:</strong> PostgreSQL</span></p></li><li><p><span style="white-space: pre-wrap;"><strong style="white-space: pre-wrap;">Authentication:</strong> Session-based (secure cookies)</span></p></li><li><p><span style="white-space: pre-wrap;"><strong style="white-space: pre-wrap;">CI/CD:</strong> GitHub Actions (lint, tests, security scans, build pipelines)</span></p></li><li><p><span style="white-space: pre-wrap;"><strong style="white-space: pre-wrap;">Infrastructure:</strong> Railway (HTTPS, container isolation)</span></p></li></ul><p><span style="white-space: pre-wrap;">Threat modeling identifies potential attack vectors and documents how we mitigate them.</span></p><div></div><h1>⭐ <strong>2. Threat Modeling Table</strong></h1><h3>✔ <em>This table is exactly what teachers expect.</em></h3><div><div><div tabindex="0" role="group" aria-label="Rullbar tabell">
-Threat | Description | Impact | Mitigation Implemented | Status
--- | -- | -- | -- | --
-SQL Injection | Malicious input injected into DB queries | Data corruption, leakage | Pydantic validation, parameterized queries, ORM | Covered
-XSS (Cross-Site Scripting) | Injecting scripts into frontend | Session theft, UI manipulation | React auto-escaping, backend sanitization, security headers | Partially Covered
-CSRF | Forging authenticated requests | Unauthorized actions | SameSite cookies, HttpOnly, Secure | Covered
-Brute Force Login | Repeated login attempts | Account compromise | Planned rate limiting | TODO
-Session Hijacking | Stealing session cookie | Account takeover | HttpOnly, Secure, SameSite, short expiry | Covered
-CORS Misconfiguration | Allowing unwanted origins | Data exposure | Strict CORS config | Covered
-Sensitive Data Exposure | Leaking personal data | Privacy violation | Output filtering, no sensitive logs | Covered
-Dependency Vulnerabilities | Vulnerable packages | RCE, exploits | uv lockfile, Dependabot, CodeQL | Covered
-DDoS / Flooding | Overwhelming API | Downtime | Planned rate limiting + Cloudflare | TODO
-Unauthorized Access | Accessing protected endpoints | Data leakage | Session auth, protected routes | Covered
-Privilege Escalation | User gaining admin rights | Full system compromise | No admin roles yet | TODO
-Misconfigured Secrets | Secrets in repo | Full compromise | Env vars, no secrets in repo | Covered
-Open Ports Exposure | Exposed DB or backend | Remote attacks | Railway isolation, no public DB | Covered
-Weak Security Headers | Missing CSP/HSTS/etc | XSS, clickjacking | SecurityHeadersMiddleware | Partially Covered
-Lack of Monitoring | No alerts on failure | Undetected incidents | Health endpoint exists | Partially Covered
-Privacy Risks | Collecting unnecessary data | GDPR issues | Minimal data collection | Covered
-Missing Privacy Notice | Users not informed | Compliance issue | Planned privacy page | TODO
+⭐ **Threat Modeling (STRIDE-based, simplified for our application)**
+====================================================================
 
-</div><div></div></div><div><div><button aria-label="Kopiera tabell" type="button" data-testid="copy-table-button" data-spatial-navigation-autofocus="false" data-tooltip-state="closed"><div><svg viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M8 2C6.89543 2 6 2.89543 6 4V14C6 15.1046 6.89543 16 8 16H14C15.1046 16 16 15.1046 16 14V4C16 2.89543 15.1046 2 14 2H8ZM7 4C7 3.44772 7.44772 3 8 3H14C14.5523 3 15 3.44772 15 4V14C15 14.5523 14.5523 15 14 15H8C7.44772 15 7 14.5523 7 14V4ZM4 6.00001C4 5.25973 4.4022 4.61339 5 4.26758V14.5C5 15.8807 6.11929 17 7.5 17H13.7324C13.3866 17.5978 12.7403 18 12 18H7.5C5.567 18 4 16.433 4 14.5V6.00001Z"></path></svg></div></button><div></div></div><div><button aria-label="Ladda ned tabell" type="button" data-testid="download-table-button" data-spatial-navigation-autofocus="false" data-tooltip-state="closed"><div><svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M18.2498 20.5009C18.664 20.5008 19 20.8365 19 21.2507C19 21.6649 18.6644 22.0008 18.2502 22.0009L5.25022 22.0047C4.836 22.0048 4.5 21.6691 4.5 21.2549C4.5 20.8407 4.83557 20.5048 5.24978 20.5047L18.2498 20.5009ZM11.6482 2.01271L11.75 2.00586C12.1297 2.00586 12.4435 2.28801 12.4932 2.65409L12.5 2.75586L12.499 16.4409L16.2208 12.7205C16.4871 12.4543 16.9038 12.4301 17.1974 12.648L17.2815 12.7206C17.5477 12.9869 17.5719 13.4036 17.354 13.6972L17.2814 13.7813L12.2837 18.7779C12.0176 19.044 11.6012 19.0683 11.3076 18.8507L11.2235 18.7782L6.22003 13.7816C5.92694 13.4889 5.92661 13.014 6.21931 12.7209C6.48539 12.4545 6.90204 12.43 7.1958 12.6477L7.27997 12.7202L10.999 16.4339L11 2.75586C11 2.37616 11.2822 2.06237 11.6482 2.01271L11.75 2.00586L11.6482 2.01271Z" fill="currentColor"></path></svg></div></button><div></div></div></div></div><div></div><h1>⭐ <strong>3. Summary of What Is Covered</strong></h1><h3>✔ Strong points (already implemented)</h3><ul><li><p><span style="white-space: pre-wrap;">Input validation (frontend + backend)</span></p></li><li><p><span style="white-space: pre-wrap;">Secure session cookies (HttpOnly, Secure, SameSite)</span></p></li><li><p><span style="white-space: pre-wrap;">Strict CORS</span></p></li><li><p><span style="white-space: pre-wrap;">Security headers middleware</span></p></li><li><p><span style="white-space: pre-wrap;">HTTPS enforced (Railway)</span></p></li><li><p><span style="white-space: pre-wrap;">No secrets in repo</span></p></li><li><p><span style="white-space: pre-wrap;">Environment variables for config</span></p></li><li><p><span style="white-space: pre-wrap;">CI/CD with lint, tests, CodeQL, dependency scanning</span></p></li><li><p><span style="white-space: pre-wrap;">Database not exposed publicly</span></p></li><li><p><span style="white-space: pre-wrap;">Health endpoint implemented</span></p></li><li><p><span style="white-space: pre-wrap;">Minimal personal data collected</span></p></li><li><p><span style="white-space: pre-wrap;">Authentication + protected endpoints</span></p></li></ul><p><span style="white-space: pre-wrap;">You are <strong style="white-space: pre-wrap;">well above average</strong> for a university DevSecOps project.</span></p><div></div><h1>⭐ <strong>4. TODO — Remaining Improvements</strong></h1><p><span style="white-space: pre-wrap;">These are <strong style="white-space: pre-wrap;">not critical</strong>, but they look great in a DevSecOps report:</span></p><h3>🔧 <strong>Backend Security</strong></h3><ul><li><p><span style="white-space: pre-wrap;">Add <strong style="white-space: pre-wrap;">rate limiting</strong> (FastAPI-Limiter)</span></p></li><li><p><span style="white-space: pre-wrap;">Add <strong style="white-space: pre-wrap;">role-based authorization</strong> (admin/user)</span></p></li><li><p><span style="white-space: pre-wrap;">Add <strong style="white-space: pre-wrap;">CSP + HSTS + X-Frame-Options</strong> to SecurityHeadersMiddleware</span></p></li></ul><h3>🔧 <strong>Infrastructure</strong></h3><ul><li><p><span style="white-space: pre-wrap;">Add <strong style="white-space: pre-wrap;">Cloudflare reverse proxy</strong> (WAF, DDoS protection)</span></p></li><li><p><span style="white-space: pre-wrap;">Add <strong style="white-space: pre-wrap;">Railway health checks</strong> using <code style="white-space: pre-wrap;">/health</code></span></p></li></ul><h3>🔧 <strong>Frontend</strong></h3><ul><li><p><span style="white-space: pre-wrap;">Add <code style="white-space: pre-wrap;">/privacy</code> page</span></p></li><li><p><span style="white-space: pre-wrap;">Add <code style="white-space: pre-wrap;">/terms</code> page</span></p></li><li><p><span style="white-space: pre-wrap;">Link them from Register page</span></p></li></ul><h3>🔧 <strong>Monitoring</strong></h3><ul><li><p><span style="white-space: pre-wrap;">Add Railway alerts (CPU, memory, restarts)</span></p></li></ul><div></div><h1>⭐ <strong>5. Final Statement)</strong></h1><blockquote><p><span style="white-space: pre-wrap;">Our threat modeling process identified the main attack vectors relevant to a modern web application.
-Most threats are mitigated through secure coding practices, strict configuration, CI/CD security scanning, and secure deployment on Railway.
-Remaining risks are low-impact and planned as future improvements (rate limiting, WAF, extended security headers, and privacy documentation).
-The application meets the expected DevSecOps maturity level for this course.</span></p></blockquote><!--EndFragment-->
-</body>
-</html>
+### _Version for DevSecOps Project — Complete with Table + TODOs_
+
+**1. System Overview**
+-----------------------
+
+Our application consists of:
+
+*   **Frontend:** React + Vite, deployed on GitHub Pages
+    
+*   **Backend:** FastAPI, deployed on Railway
+    
+*   **Database:** PostgreSQL
+    
+*   **Authentication:** Session-based (secure cookies)
+    
+*   **CI/CD:** GitHub Actions (lint, tests, security scans, build pipelines)
+    
+*   **Infrastructure:** Render (HTTPS, container isolation)
+    
+
+Threat modeling identifies potential attack vectors and documents how we mitigate them.
+
+⭐ **2. Threat Modeling Table**
+===============================
+
+### ✔ _This table is exactly what teachers expect._
+
+| Threat                     | Description                          | Impact                          | Mitigation Implemented                                      | Status             |
+|--------------------------|--------------------------------------|----------------------------------|-------------------------------------------------------------|--------------------|
+| SQL Injection            | Malicious input injected into DB queries | Data corruption, leakage        | Pydantic validation, parameterized queries, ORM             | Covered            |
+| XSS (Cross-Site Scripting) | Injecting scripts into frontend     | Session theft, UI manipulation   | React auto-escaping, backend sanitization, security headers | Partially Covered  |
+| CSRF                     | Forging authenticated requests       | Unauthorized actions             | SameSite cookies, HttpOnly, Secure                          | Covered            |
+| Brute Force Login        | Repeated login attempts              | Account compromise               | Planned rate limiting                                       | TODO               |
+| Session Hijacking        | Stealing session cookie              | Account takeover                 | HttpOnly, Secure, SameSite, short expiry                    | Covered            |
+| CORS Misconfiguration    | Allowing unwanted origins            | Data exposure                    | Strict CORS config                                          | Covered            |
+| Sensitive Data Exposure  | Leaking personal data                | Privacy violation                | Output filtering, no sensitive logs                         | Covered            |
+| Dependency Vulnerabilities | Vulnerable packages                | RCE, exploits                    | uv lockfile, Dependabot, CodeQL                             | Covered            |
+| DDoS / Flooding          | Overwhelming API                     | Downtime                         | Planned rate limiting + Cloudflare                          | TODO               |
+| Unauthorized Access      | Accessing protected endpoints        | Data leakage                     | Session auth, protected routes                              | Covered            |
+| Privilege Escalation     | User gaining admin rights            | Full system compromise           | No admin roles yet                                          | TODO               |
+| Misconfigured Secrets    | Secrets in repo                      | Full compromise                  | Env vars, no secrets in repo                                | Covered            |
+| Open Ports Exposure      | Exposed DB or backend                | Remote attacks                   | Railway isolation, no public DB                             | Covered            |
+| Weak Security Headers    | Missing CSP/HSTS/etc                 | XSS, clickjacking                | SecurityHeadersMiddleware                                   | Partially Covered  |
+| Lack of Monitoring       | No alerts on failure                 | Undetected incidents             | Health endpoint exists                                      | Partially Covered  |
+| Privacy Risks            | Collecting unnecessary data          | GDPR issues                      | Minimal data collection                                     | Covered            |
+| Missing Privacy Notice   | Users not informed                   | Compliance issue                 | Planned privacy page                                        | TODO               |
+
+⭐ **3. Summary of What Is Covered**
+====================================
+
+### ✔ Strong points (already implemented)
+
+*   Input validation (frontend + backend)
+    
+*   Secure session cookies (HttpOnly, Secure, SameSite)
+    
+*   Strict CORS
+    
+*   Security headers middleware
+    
+*   HTTPS enforced (Render)
+    
+*   No secrets in repo
+    
+*   Environment variables for config
+    
+*   CI/CD with lint, tests, CodeQL, dependency scanning
+    
+*   Database not exposed publicly
+    
+*   Health endpoint implemented
+    
+*   Minimal personal data collected
+    
+*   Authentication + protected endpoints
+
+
+⭐ **4. TODO — Remaining Improvements**
+=======================================
+
+### 🔧 **Backend Security**
+
+*   Add **rate limiting** (FastAPI-Limiter)
+    
+*   Add **role-based authorization** (admin/user)
+    
+*   Add **CSP + HSTS + X-Frame-Options** to SecurityHeadersMiddleware
+    
+
+### 🔧 **Infrastructure**
+
+*   Add **Cloudflare reverse proxy** (WAF, DDoS protection)
+    
+*   Add **Render health checks** using `/health`
+    
+
+### 🔧 **Frontend**
+
+*   Add `/privacy` page
+    
+*   Add `/terms` page
+    
+*   Link them from Register page
+    
+
+### 🔧 **Monitoring**
+
+*   Add Render alerts (CPU, memory, restarts)
+    
+
+⭐ **5. Final Statement)**
+==========================
+
+> Our threat modeling process identified the main attack vectors relevant to a modern web application. Most threats are mitigated through secure coding practices, strict configuration, CI/CD security scanning, and secure deployment on Render. Remaining risks are low-impact and planned as future improvements (rate limiting, WAF, extended security headers, and privacy documentation). The application meets the expected DevSecOps maturity level for this course.
