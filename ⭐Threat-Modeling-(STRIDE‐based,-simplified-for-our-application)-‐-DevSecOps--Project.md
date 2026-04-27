@@ -33,7 +33,7 @@ Threat modeling identifies potential attack vectors and documents how we mitigat
 | SQL Injection            | Malicious input injected into DB queries | Data corruption, leakage        | Pydantic validation, parameterized queries, ORM             | Covered            |
 | XSS (Cross-Site Scripting) | Injecting scripts into frontend     | Session theft, UI manipulation   | React auto-escaping, backend sanitization, security headers | Partially Covered  |
 | CSRF                     | Forging authenticated requests       | Unauthorized actions             | SameSite cookies, HttpOnly, Secure                          | Covered            |
-| Brute Force Login        | Repeated login attempts              | Account compromise               | Planned rate limiting                                       | TODO               |
+| Brute Force Login        | Repeated login attempts              | Account compromise               | rate limiting -done                                       | TODO               |
 | Session Hijacking        | Stealing session cookie              | Account takeover                 | HttpOnly, Secure, SameSite, short expiry                    | Covered            |
 | CORS Misconfiguration    | Allowing unwanted origins            | Data exposure                    | Strict CORS config                                          | Covered            |
 | Sensitive Data Exposure  | Leaking personal data                | Privacy violation                | Output filtering, no sensitive logs                         | Covered            |
