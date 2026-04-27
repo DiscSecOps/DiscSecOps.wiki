@@ -12,7 +12,7 @@ DTOs / contracts → Yes (Pydantic models)
 Add stricter frontend validation (forms, sanitization)
 
 ## 2. Git & Workflow
-✔ Status: COMPLETE
+✔ Status: COMPLETE  
 Git used consistently → Yes
 
 Feature branches → Yes
@@ -24,7 +24,7 @@ Feature‑by‑feature development → Yes
 Git history shows evolution → Yes
 
 ## 3. CI – Build & Test
-✔ Status: COMPLETE
+✔ Status: COMPLETE  
 Pipeline runs on push/PR → Yes
 
 Build + security scans → Yes
@@ -34,7 +34,7 @@ Build fails on errors → Yes
 Dependency checks → Yes
 
 ## 4. Configuration & Secrets
-✔ Status: PARTIALLY COMPLETE
+✔ Status: PARTIALLY COMPLETE  
 No secrets in repo → Yes
 
 Environment variables used → Yes
@@ -49,7 +49,7 @@ Ensure DATABASE_URL, SECRET_KEY, SESSION_SECRET_KEY** exist in Render
 Add .env.example for developers
 
 ## 5. Auth & Authorization
-✔ Status: PARTIALLY COMPLETE
+✔ Status: PARTIALLY COMPLETE  
 Authentication exists (session-based) → Yes
 
 Token/session validation → Yes
@@ -64,7 +64,7 @@ Add role-based authorization (admin/user)
 Add permission checks on sensitive endpoints
 
 ## 6. API Security
-✔ Status: PARTIALLY COMPLETE
+✔ Status: PARTIALLY COMPLETE  
 Endpoints not overly open → Yes
 
 Output filtering → Partial
@@ -85,7 +85,7 @@ Add brute-force protection
 Add security playbook (SQLi, XSS, Flooding)
 
 ## 7. Deployment & Cloud
-✔ Status: PARTIALLY COMPLETE
+✔ Status: PARTIALLY COMPLETE  
 App deployed → Yes (Render)
 
 Deployment via pipeline → Not yet (manual deploy)
@@ -99,7 +99,7 @@ Understanding deploy process → Yes
 Add staging environment (optional)
 
 ## 8. API Management
-✔ Status: NOT COMPLETE
+✔ Status: NOT COMPLETE  
 DDoS / Flood protection → No
 
 Rate limiting → No
@@ -116,7 +116,7 @@ Add reverse proxy (Cloudflare, APIM)
 Add basic WAF rules
 
 ## 9. Logging & Monitoring
-✔ Status: PARTIALLY COMPLETE
+✔ Status: PARTIALLY COMPLETE  
 Logs exist → Yes (Uvicorn + FastAPI)
 
 Basic health check
@@ -130,7 +130,7 @@ Add structured logging (JSON logs)
 Add Render alerts (errors, restarts)
 
 ## 10. Privacy & GDPR
-✔ Status: PARTIALLY COMPLETE
+✔ Status: PARTIALLY COMPLETE  
 Know what personal data is stored → Yes
 
 Minimal data collection → Yes
@@ -149,7 +149,7 @@ Add Data Retention Policy
 Add GDPR justification in documentation
 
 ## 11. Hardening
-✔ Status: PARTIALLY COMPLETE
+✔ Status: PARTIALLY COMPLETE  
 Dependencies updated → Yes (uv)
 
 Explicit dependency updates → Yes
