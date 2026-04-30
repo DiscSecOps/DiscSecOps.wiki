@@ -279,12 +279,6 @@ Det nuvarande upplägget kör:
 
 Skanningarna körs på PRs mot main och i ett nattligt schemalagt jobb. Artifact-retention är satt till tre dagar för att spara lagring.
 
-### E2E-tester med Playwright
-
-E2E-testerna är skrivna med **Playwright** och körs mot den deployade miljön (GitHub Pages + Render). De kör bara vid push till main eller manuellt – inte på varje PR. Det var ett medvetet val för att undvika den tidigare problematiken med instabila E2E-tester i CI.
-
-Testscenarierna är specifikationsdrivna med Gherkin (`.feature`-filer i `docs/features/`), vilket gör dem läsbara för icke-tekniska teammedlemmar.
-
 ---
 
 ## 7. Deployment
